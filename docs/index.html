@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TYPE//FLOW — タイピング練習</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/htmx/2.0.4/htmx.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">TYPE<span>//</span>FLOW</div>
+  <div class="lang-switch">
+    <button class="lang-btn active" onclick="setLang('ja')" id="btn-ja">日本語</button>
+    <button class="lang-btn"        onclick="setLang('en')" id="btn-en">English</button>
+  </div>
+</header>
+
+<div id="mode-bar">
+  <div class="lang-switch">
+    <button class="lang-btn active" onclick="setMode('single')" id="btn-single">単文モード</button>
+    <button class="lang-btn"        onclick="setMode('multi')"  id="btn-multi">複数文モード</button>
+  </div>
+  <div id="count-wrap">
+    <label for="sentence-count">問題数</label>
+    <input type="number" id="sentence-count" min="1" max="50" value="5" onchange="setSentenceCount(this.value)">
+    <span>問</span>
+  </div>
+</div>
+
+<div id="stats-bar">
+  <div class="stat"><span class="stat-label">速度</span><span class="stat-value" id="wpm-display">0<span class="stat-unit"> wpm</span></span></div>
+  <div class="stat"><span class="stat-label">正確率</span><span class="stat-value" id="acc-display">—<span class="stat-unit"> %</span></span></div>
+  <div class="stat"><span class="stat-label">時間</span><span class="stat-value" id="time-display">0<span class="stat-unit"> s</span></span></div>
+  <div class="stat"><span class="stat-label">ミス</span><span class="stat-value" id="err-display">0</span></div>
+  <div class="stat" id="progress-stat" style="display:none;"><span class="stat-label">もんだい</span><span class="stat-value" id="sentence-progress-display">1<span class="stat-unit"> / 5</span></span></div>
+</div>
+
+<div id="progress-track"><div id="progress-fill"></div></div>
+
+<div id="typing-card">
+  <div id="mode-indicator">ROMAJI MODE</div>
+  <div id="text-display"></div>
+  <div id="roma-display"></div>
+  <input
+    type="text" id="typing-input"
+    placeholder="ここをクリックしてスタート（ローマ字入力）..."
+    autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+  >
+</div>
+
+<div id="controls">
+  <button class="btn btn-primary" onclick="resetGame()">▶ 新しい問題</button>
+  <button class="btn btn-ghost"   onclick="resetGame()">やり直し</button>
+  <span id="hint"><kbd>Tab</kbd> で次の問題</span>
+</div>
+
+<div id="result-overlay">
+  <div class="result-card">
+    <div class="result-title">✦ COMPLETE ✦</div>
+    <div class="result-wpm" id="res-wpm">0</div>
+    <div class="result-sub">keystrokes per minute</div>
+    <div class="result-stats">
+      <div><div class="result-stat-val" id="res-acc">0%</div><div class="result-stat-label">正確率</div></div>
+      <div><div class="result-stat-val" id="res-time">0s</div><div class="result-stat-label">時間</div></div>
+      <div><div class="result-stat-val" id="res-err">0</div><div class="result-stat-label">ミス</div></div>
+    </div>
+    <button class="btn btn-primary" onclick="closeResult()">もう一度</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
